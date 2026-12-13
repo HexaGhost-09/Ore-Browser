@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+<title id="title">ORE Browser milestone progress</title><desc id="desc">Qualitative implementation estimates for the five browser roadmap milestones.</desc>
+<defs><style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#e8edf5}.muted{fill:#9aa8ba}.track{fill:#263244}.bar{fill:#d97745}.done{fill:#6eb89a}.panel{fill:#111a27;stroke:#2a394d}
+</style></defs>
+<rect width="960" height="430" rx="18" fill="#0b111b"/><text x="34" y="48" font-size="24" font-weight="700">ORE Browser · Milestone progress</text><text x="34" y="73" class="muted" font-size="13">Roadmap-based estimates · not test coverage or release readiness</text>
+<g font-size="14">
+<text x="36" y="125" font-weight="600">0.1 · Browser shell</text><text x="900" y="125" text-anchor="end">65%</text><rect class="track" x="36" y="137" width="864" height="13" rx="6"/><rect class="bar" x="36" y="137" width="561.6" height="13" rx="6"/>
+<text x="36" y="190" font-weight="600">0.2 · Navigation integration</text><text x="900" y="190" text-anchor="end">20%</text><rect class="track" x="36" y="202" width="864" height="13" rx="6"/><rect class="bar" x="36" y="202" width="172.8" height="13" rx="6"/>
+<text x="36" y="255" font-weight="600">0.3 · Browser data</text><text x="900" y="255" text-anchor="end">0%</text><rect class="track" x="36" y="267" width="864" height="13" rx="6"/>
+<text x="36" y="320" font-weight="600">0.4 · Privacy and usability</text><text x="900" y="320" text-anchor="end">0%</text><rect class="track" x="36" y="332" width="864" height="13" rx="6"/>
+<text x="36" y="385" font-weight="600">0.5 · Preview readiness</text><text x="900" y="385" text-anchor="end">0%</text><rect class="track" x="36" y="397" width="864" height="13" rx="6"/>
+</g></svg>
