@@ -103,16 +103,16 @@ impl eframe::App for OreBrowserApp {
             });
         }
 
-        if context.input(|input| input.modifiers.alt && input.key_pressed(egui::Key::ArrowLeft)) {
-            if self.browser.go_back().is_ok() {
-                self.sync_address();
-            }
+        if context.input(|input| input.modifiers.alt && input.key_pressed(egui::Key::ArrowLeft))
+            && self.browser.go_back().is_ok()
+        {
+            self.sync_address();
         }
 
-        if context.input(|input| input.modifiers.alt && input.key_pressed(egui::Key::ArrowRight)) {
-            if self.browser.go_forward().is_ok() {
-                self.sync_address();
-            }
+        if context.input(|input| input.modifiers.alt && input.key_pressed(egui::Key::ArrowRight))
+            && self.browser.go_forward().is_ok()
+        {
+            self.sync_address();
         }
 
         egui::Panel::top("ore-tabs").show(ui, |ui| {
