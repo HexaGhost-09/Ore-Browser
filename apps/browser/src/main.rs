@@ -99,7 +99,7 @@ impl eframe::App for OreBrowserApp {
 
         if context.input(|input| input.modifiers.ctrl && input.key_pressed(egui::Key::L)) {
             context.memory_mut(|memory| {
-                memory.request_focus(egui::Id::new(ADDRESS_BAR_ID));
+                memory.request_focus(egui::Id::unique(ADDRESS_BAR_ID));
             });
         }
 
@@ -115,7 +115,7 @@ impl eframe::App for OreBrowserApp {
             }
         }
 
-        egui::TopBottomPanel::top("ore-tabs").show(&context, |ui| {
+        egui::Panel::top("ore-tabs").show(ui, |ui| {
             ui.add_space(4.0);
             ui.horizontal_wrapped(|ui| {
                 let active = self.browser.active_tab_id();
@@ -152,7 +152,7 @@ impl eframe::App for OreBrowserApp {
             ui.add_space(4.0);
         });
 
-        egui::TopBottomPanel::top("ore-navigation").show(&context, |ui| {
+        egui::Panel::top("ore-navigation").show(ui, |ui| {
             ui.add_space(6.0);
             ui.horizontal(|ui| {
                 let can_go_back = self
@@ -189,7 +189,7 @@ impl eframe::App for OreBrowserApp {
                 let address_response = ui.add_sized(
                     [width, 30.0],
                     egui::TextEdit::singleline(&mut self.address)
-                        .id(egui::Id::new(ADDRESS_BAR_ID))
+                        .id_salt(ADDRESS_BAR_ID)
                         .hint_text("Search or enter address"),
                 );
 
@@ -206,7 +206,7 @@ impl eframe::App for OreBrowserApp {
             ui.add_space(6.0);
         });
 
-        egui::TopBottomPanel::bottom("ore-status").show(&context, |ui| {
+        egui::Panel::bottom("ore-status").show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label("ORE Browser · Development build");
                 ui.separator();
@@ -214,7 +214,7 @@ impl eframe::App for OreBrowserApp {
             });
         });
 
-        egui::CentralPanel::default().show(&context, |ui| {
+        egui::CentralPanel::default().show(ui, |ui| {
             ui.centered_and_justified(|ui| {
                 ui.vertical_centered(|ui| {
                     ui.heading("ORE Browser");
