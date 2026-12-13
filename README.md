@@ -99,6 +99,16 @@ See [docs/ENGINE_SETUP.md](docs/ENGINE_SETUP.md) for details.
 
 Milestones describe planned work, not completed features. Follow [docs/BROWSER_PLAN.md](docs/BROWSER_PLAN.md) for scope and exit criteria.
 
+## Development progress
+
+The charts below summarize the browser application's current implementation state. Progress values are qualitative roadmap estimates, not test coverage or compatibility scores.
+
+![ORE Browser milestone progress](https://raw.githubusercontent.com/HexaGhost-09/Ore-Browser/main/docs/assets/milestone-progress.svg)
+
+![ORE Browser subsystem map](https://raw.githubusercontent.com/HexaGhost-09/Ore-Browser/main/docs/assets/subsystem-treemap.svg)
+
+![ORE Browser architecture flow](https://raw.githubusercontent.com/HexaGhost-09/Ore-Browser/main/docs/assets/browser-architecture.svg)
+
 ## Performance principles
 
 ORE aims to minimize unnecessary background work, allocations, dependencies, and idle repainting. Performance claims will be based on reproducible measurements, including startup time, resident memory, idle CPU usage, navigation latency, and frame time.
