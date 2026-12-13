@@ -1,0 +1,12 @@
+[package]
+name = "ore-browser-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "ore_browser_core"
+
+[lints]
+workspace = true

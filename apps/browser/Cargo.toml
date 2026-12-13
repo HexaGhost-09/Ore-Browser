@@ -1,0 +1,12 @@
+[package]
+name = "ore-browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ore-browser-core = { path = "../../crates/browser-core" }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/browser-core",
+    "apps/browser",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+repository = "https://github.com/HexaGhost-09/Ore-Browser"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
