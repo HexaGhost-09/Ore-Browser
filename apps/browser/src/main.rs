@@ -71,9 +71,8 @@ impl OreBrowserApp {
         match self.browser.navigate_active(&target) {
             Ok(()) => {
                 self.address = target;
-                self.status =
-                    "Navigation recorded. Orion is not connected, so no page was loaded."
-                        .to_owned();
+                self.status = "Navigation recorded. Orion is not connected, so no page was loaded."
+                    .to_owned();
             }
             Err(error) => self.status = error.to_string(),
         }
