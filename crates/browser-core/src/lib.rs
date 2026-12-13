@@ -213,7 +213,9 @@ impl BrowserState {
             .history_index
             .filter(|index| *index > 0)
             .ok_or(BrowserError::NoActiveTab)?;
-        Ok(tab.move_history(index - 1).expect("validated history index"))
+        Ok(tab
+            .move_history(index - 1)
+            .expect("validated history index"))
     }
 
     pub fn go_forward(&mut self) -> Result<&str, BrowserError> {
@@ -222,7 +224,9 @@ impl BrowserState {
             .history_index
             .filter(|index| index + 1 < tab.history.len())
             .ok_or(BrowserError::NoActiveTab)?;
-        Ok(tab.move_history(index + 1).expect("validated history index"))
+        Ok(tab
+            .move_history(index + 1)
+            .expect("validated history index"))
     }
 }
 
@@ -269,7 +273,10 @@ mod tests {
         assert_eq!(browser.go_back().unwrap(), "https://example.com");
         assert!(browser.active_tab().unwrap().can_go_forward());
         assert_eq!(browser.go_forward().unwrap(), "https://example.org");
-        assert_eq!(browser.active_tab().unwrap().load_state(), LoadState::Loading);
+        assert_eq!(
+            browser.active_tab().unwrap().load_state(),
+            LoadState::Loading
+        );
     }
 
     #[test]

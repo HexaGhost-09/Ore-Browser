@@ -6,6 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow"] }
 ore-browser-core = { path = "../../crates/browser-core" }
 
 [lints]
