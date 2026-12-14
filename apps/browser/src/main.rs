@@ -115,7 +115,7 @@ impl eframe::App for OreBrowserApp {
             if self.browser.go_forward().is_ok() { self.sync_address(); }
         }
 
-        egui::TopBottomPanel::top("ore-tabs").show(ui.ctx(), |ui| {
+        egui::Panel::top("ore-tabs").show(ui.ctx(), |ui| {
             ui.add_space(5.0);
             ui.horizontal_wrapped(|ui| {
                 let active = self.browser.active_tab_id();
@@ -134,7 +134,7 @@ impl eframe::App for OreBrowserApp {
             ui.add_space(5.0);
         });
 
-        egui::TopBottomPanel::top("ore-navigation").show(ui.ctx(), |ui| {
+        egui::Panel::top("ore-navigation").show(ui.ctx(), |ui| {
             ui.add_space(6.0);
             ui.horizontal(|ui| {
                 let can_back = self.browser.active_tab().is_some_and(|tab| tab.can_go_back());
@@ -158,7 +158,7 @@ impl eframe::App for OreBrowserApp {
                 }
                 let width = (ui.available_width() - 105.0).max(180.0);
                 let response = ui.add_sized([width, 32.0], egui::TextEdit::singleline(&mut self.address)
-                    .id(egui::Id::new(ADDRESS_BAR_ID)).hint_text("Search or enter address"));
+                    .id_salt(ADDRESS_BAR_ID).hint_text("Search or enter address"));
                 if response.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) { self.navigate(); }
                 if ui.button("Go").clicked() { self.navigate(); }
                 let bookmarked = self.browser.active_tab().and_then(|tab| tab.url()).is_some_and(|url| self.bookmarks.iter().any(|item| item == url));
@@ -171,7 +171,7 @@ impl eframe::App for OreBrowserApp {
             ui.add_space(5.0);
         });
 
-        egui::TopBottomPanel::bottom("ore-status").show(ui.ctx(), |ui| {
+        egui::Panel::bottom("ore-status").show(ui.ctx(), |ui| {
             ui.horizontal(|ui| {
                 ui.label("ORE Browser");
                 ui.separator();
