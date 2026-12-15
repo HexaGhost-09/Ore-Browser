@@ -51,23 +51,46 @@ impl Tab {
         }
     }
 
-    pub const fn id(&self) -> TabId { self.id }
-    pub fn title(&self) -> &str { &self.title }
-    pub fn url(&self) -> Option<&str> { self.url.as_deref() }
-    pub const fn load_state(&self) -> LoadState { self.load_state }
-    pub const fn is_pinned(&self) -> bool { self.pinned }
+    pub const fn id(&self) -> TabId {
+        self.id
+    }
+
+    pub fn title(&self) -> &str {
+        &self.title
+    }
+
+    pub fn url(&self) -> Option<&str> {
+        self.url.as_deref()
+    }
+
+    pub const fn load_state(&self) -> LoadState {
+        self.load_state
+    }
+
+    pub const fn is_pinned(&self) -> bool {
+        self.pinned
+    }
 
     pub fn can_go_back(&self) -> bool {
         self.history_index.is_some_and(|index| index > 0)
     }
 
     pub fn can_go_forward(&self) -> bool {
-        self.history_index.is_some_and(|index| index + 1 < self.history.len())
+        self.history_index
+            .is_some_and(|index| index + 1 < self.history.len())
     }
 
-    pub fn set_title(&mut self, title: impl Into<String>) { self.title = title.into(); }
-    pub fn set_load_state(&mut self, state: LoadState) { self.load_state = state; }
-    pub fn set_pinned(&mut self, pinned: bool) { self.pinned = pinned; }
+    pub fn set_title(&mut self, title: impl Into<String>) {
+        self.title = title.into();
+    }
+
+    pub fn set_load_state(&mut self, state: LoadState) {
+        self.load_state = state;
+    }
+
+    pub fn set_pinned(&mut self, pinned: bool) {
+        self.pinned = pinned;
+    }
 
     fn navigate(&mut self, url: String) {
         if let Some(index) = self.history_index {
@@ -103,7 +126,9 @@ impl fmt::Display for BrowserError {
             Self::EmptyUrl => formatter.write_str("URL must not be empty"),
             Self::UnknownTab => formatter.write_str("tab does not exist"),
             Self::NoActiveTab => formatter.write_str("there is no active tab"),
-            Self::NoHistoryEntry => formatter.write_str("there is no history entry in that direction"),
+            Self::NoHistoryEntry => {
+                formatter.write_str("there is no history entry in that direction")
+            }
         }
     }
 }
@@ -119,9 +144,17 @@ pub struct BrowserState {
 }
 
 impl BrowserState {
-    pub fn new() -> Self { Self::default() }
-    pub fn tabs(&self) -> &[Tab] { &self.tabs }
-    pub const fn active_tab_id(&self) -> Option<TabId> { self.active_tab }
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn tabs(&self) -> &[Tab] {
+        &self.tabs
+    }
+
+    pub const fn active_tab_id(&self) -> Option<TabId> {
+        self.active_tab
+    }
 
     pub fn active_tab(&self) -> Option<&Tab> {
         let id = self.active_tab?;
@@ -151,26 +184,41 @@ impl BrowserState {
     }
 
     pub fn close_tab(&mut self, id: TabId) -> Result<(), BrowserError> {
-        let index = self.tabs.iter().position(|tab| tab.id == id).ok_or(BrowserError::UnknownTab)?;
+        let index = self
+            .tabs
+            .iter()
+            .position(|tab| tab.id == id)
+            .ok_or(BrowserError::UnknownTab)?;
         if self.tabs[index].pinned {
             return Err(BrowserError::UnknownTab);
         }
+
         self.tabs.remove(index);
         if self.active_tab == Some(id) {
-            self.active_tab = self.tabs.get(index.min(self.tabs.len().saturating_sub(1))).map(Tab::id);
+            self.active_tab = self
+                .tabs
+                .get(index.min(self.tabs.len().saturating_sub(1)))
+                .map(Tab::id);
         }
         Ok(())
     }
 
     pub fn navigate_active(&mut self, url: &str) -> Result<(), BrowserError> {
         let normalized = url.trim();
-        if normalized.is_empty() { return Err(BrowserError::EmptyUrl); }
-        self.active_tab_mut().ok_or(BrowserError::NoActiveTab)?.navigate(normalized.to_owned());
+        if normalized.is_empty() {
+            return Err(BrowserError::EmptyUrl);
+        }
+
+        self.active_tab_mut()
+            .ok_or(BrowserError::NoActiveTab)?
+            .navigate(normalized.to_owned());
         Ok(())
     }
 
     pub fn reload_active(&mut self) -> Result<&str, BrowserError> {
-        let tab = self.active_tab_mut().ok_or(BrowserError::NoActiveTab)?;
+        let tab = self
+            .active_tab_mut()
+            .ok_or(BrowserError::NoActiveTab)?;
         let url = tab.url.clone().ok_or(BrowserError::NoHistoryEntry)?;
         tab.load_state = LoadState::Loading;
         tab.url = Some(url);
@@ -178,25 +226,39 @@ impl BrowserState {
     }
 
     pub fn stop_active(&mut self) -> Result<(), BrowserError> {
-        self.active_tab_mut().ok_or(BrowserError::NoActiveTab)?.set_load_state(LoadState::Stopped);
+        self.active_tab_mut()
+            .ok_or(BrowserError::NoActiveTab)?
+            .set_load_state(LoadState::Stopped);
         Ok(())
     }
 
     pub fn set_active_pinned(&mut self, pinned: bool) -> Result<(), BrowserError> {
-        self.active_tab_mut().ok_or(BrowserError::NoActiveTab)?.set_pinned(pinned);
+        self.active_tab_mut()
+            .ok_or(BrowserError::NoActiveTab)?
+            .set_pinned(pinned);
         Ok(())
     }
 
     pub fn go_back(&mut self) -> Result<&str, BrowserError> {
         let tab = self.active_tab_mut().ok_or(BrowserError::NoActiveTab)?;
-        let index = tab.history_index.filter(|index| *index > 0).ok_or(BrowserError::NoHistoryEntry)?;
-        Ok(tab.move_history(index - 1).expect("validated history index"))
+        let index = tab
+            .history_index
+            .filter(|index| *index > 0)
+            .ok_or(BrowserError::NoHistoryEntry)?;
+        Ok(tab
+            .move_history(index - 1)
+            .expect("validated history index"))
     }
 
     pub fn go_forward(&mut self) -> Result<&str, BrowserError> {
         let tab = self.active_tab_mut().ok_or(BrowserError::NoActiveTab)?;
-        let index = tab.history_index.filter(|index| index + 1 < tab.history.len()).ok_or(BrowserError::NoHistoryEntry)?;
-        Ok(tab.move_history(index + 1).expect("validated history index"))
+        let index = tab
+            .history_index
+            .filter(|index| index + 1 < tab.history.len())
+            .ok_or(BrowserError::NoHistoryEntry)?;
+        Ok(tab
+            .move_history(index + 1)
+            .expect("validated history index"))
     }
 }
 
@@ -237,7 +299,10 @@ mod tests {
         assert_eq!(browser.go_back().unwrap(), "https://example.com");
         assert!(browser.active_tab().unwrap().can_go_forward());
         assert_eq!(browser.go_forward().unwrap(), "https://example.org");
-        assert_eq!(browser.active_tab().unwrap().load_state(), LoadState::Loading);
+        assert_eq!(
+            browser.active_tab().unwrap().load_state(),
+            LoadState::Loading
+        );
     }
 
     #[test]
@@ -255,11 +320,17 @@ mod tests {
     fn reload_stop_and_pinning_have_explicit_state() {
         let mut browser = BrowserState::new();
         browser.create_tab();
-        assert_eq!(browser.reload_active(), Err(BrowserError::NoHistoryEntry));
+        assert_eq!(
+            browser.reload_active(),
+            Err(BrowserError::NoHistoryEntry)
+        );
         browser.navigate_active("https://example.com").unwrap();
         assert_eq!(browser.reload_active().unwrap(), "https://example.com");
         browser.stop_active().unwrap();
-        assert_eq!(browser.active_tab().unwrap().load_state(), LoadState::Stopped);
+        assert_eq!(
+            browser.active_tab().unwrap().load_state(),
+            LoadState::Stopped
+        );
         browser.set_active_pinned(true).unwrap();
         let id = browser.active_tab_id().unwrap();
         assert!(browser.close_tab(id).is_err());
@@ -268,7 +339,10 @@ mod tests {
     #[test]
     fn rejects_empty_urls_and_missing_tabs() {
         let mut browser = BrowserState::new();
-        assert_eq!(browser.navigate_active("  "), Err(BrowserError::EmptyUrl));
+        assert_eq!(
+            browser.navigate_active("  "),
+            Err(BrowserError::EmptyUrl)
+        );
         assert_eq!(browser.go_back(), Err(BrowserError::NoActiveTab));
     }
 }
